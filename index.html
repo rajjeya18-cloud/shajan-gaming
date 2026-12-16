@@ -32,7 +32,144 @@
   <h1>🐺 SHAJAN GAMING</h1>
   <h2>YOUR GAME. YOUR WORLD. YOUR RULES!</h2>
 
- <div class="game" onclick="alert('Racing game coming soon!')">🏎️ RACING</div>
+ <div id="racing-game">
+  <h2>🏎️ SHAJAN RACING</h2>
+  <p>Score: <span id="score">0</span></p>
+
+  <div id="road">
+    <div id="player">🏎️</div>
+    <div id="enemy">🚙</div>
+  </div>
+
+  <div class="controls">
+    <button onclick="moveLeft()">⬅️ LEFT</button>
+    <button onclick="moveRight()">RIGHT ➡️</button>
+  </div>
+
+  <button onclick="startRace()">▶ START GAME</button>
+  <p id="game-message">Press START GAME!</p>
+</div>
+
+<style>
+#racing-game {
+  background: #080808;
+  color: gold;
+  border: 3px solid gold;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  font-family: Arial;
+}
+#road {
+  width: 220px;
+  height: 350px;
+  background: #333;
+  border: 4px solid white;
+  margin: 15px auto;
+  position: relative;
+  overflow: hidden;
+}
+#player, #enemy {
+  position: absolute;
+  font-size: 35px;
+}
+#player {
+  bottom: 10px;
+  left: 90px;
+}
+#enemy {
+  top: -45px;
+  left: 40px;
+}
+.controls button, #racing-game > button {
+  background: gold;
+  color: black;
+  border: 0;
+  padding: 12px;
+  margin: 5px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+</style>
+
+<script>
+let playerPosition = 90;
+let enemyPosition = 40;
+let enemyTop = -45;
+let score = 0;
+let playing = false;
+let gameLoop;
+
+function moveLeft() {
+  if (playing && playerPosition > 10) {
+    playerPosition -= 25;
+    document.getElementById("player").style.left =
+      playerPosition + "px";
+  }
+}
+
+function moveRight() {
+  if (playing && playerPosition < 170) {
+    playerPosition += 25;
+    document.getElementById("player").style.left =
+      playerPosition + "px";
+  }
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "ArrowLeft") moveLeft();
+  if (event.key === "ArrowRight") moveRight();
+});
+
+function startRace() {
+  clearInterval(gameLoop);
+  playerPosition = 90;
+  enemyPosition = Math.floor(Math.random() * 170);
+  enemyTop = -45;
+  score = 0;
+  playing = true;
+
+  document.getElementById("player").style.left = "90px";
+  document.getElementById("enemy").style.left =
+    enemyPosition + "px";
+  document.getElementById("enemy").style.top = "-45px";
+  document.getElementById("score").textContent = "0";
+  document.getElementById("game-message").textContent = "GO!";
+
+  gameLoop = setInterval(function() {
+    enemyTop += 5;
+
+    document.getElementById("enemy").style.top =
+      enemyTop + "px";
+
+    if (
+      enemyTop > 270 &&
+      enemyTop < 335 &&
+      Math.abs(playerPosition - enemyPosition) < 35
+    ) {
+      endRace();
+      return;
+    }
+
+    if (enemyTop > 350) {
+      enemyTop = -45;
+      enemyPosition = Math.floor(Math.random() * 170);
+      document.getElementById("enemy").style.left =
+        enemyPosition + "px";
+
+      score++;
+      document.getElementById("score").textContent = score;
+    }
+  }, 40);
+}
+
+function endRace() {
+  playing = false;
+  clearInterval(gameLoop);
+  document.getElementById("game-message").textContent =
+    "🏁 GAME OVER! Score: " + score;
+}
+</script>
   <div class="game">🎯 CARROM</div>
   <div class="game">🧩 PUZZLES</div>
 
